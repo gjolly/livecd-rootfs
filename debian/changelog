@@ -1,7 +1,11 @@
-livecd-rootfs (2.765.59) jammy; urgency=medium
+livecd-rootfs (2.765.59) UNRELEASED; urgency=medium
 
+  [ Allen Abraham ]
   * live-build/buildd/hooks/52-linux-virtual-image.binary: clear machine-id to
     ensure unique instance IDs on boot after dist-upgrade. (LP: #2175078)
+
+  [ Michael Hudson-Doyle ]
+  * Revert SEEDMIRROR default back to archive-team machines.
 
  -- Allen Abraham <allen.abraham@canonical.com>  Wed, 02 Dec 2026 13:02:48 -0500
 
