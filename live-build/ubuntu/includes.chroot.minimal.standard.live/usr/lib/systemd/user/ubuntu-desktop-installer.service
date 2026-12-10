@@ -9,9 +9,14 @@ After=graphical-session.target
 Conflicts=gnome-session@gnome-login.target
 
 [Service]
-Type=oneshot
+Type=simple
 # Make sure that the system was seeded to access the snap
 ExecStartPre=/usr/bin/snap wait system seed.loaded
 ExecStart=/snap/bin/ubuntu-desktop-bootstrap --try-or-install
-ExecStopPost=sh -c "gsettings set org.gnome.shell.extensions.dash-to-dock dock-fixed true; gsettings set org.gnome.shell.extensions.dash-to-dock intellihide true; gnome-extensions enable ding@rastersoft.com"
+# The installer runs in a generated Snap scope, outside this unit's cgroup;
+# stop it explicitly, otherwise session shutdown waits for the 90s timeout.
+ExecStop=/usr/bin/systemctl --user stop 'snap.ubuntu-desktop-bootstrap.ubuntu-desktop-bootstrap-*.scope'
+# Do not restore the desktop when GNOME is already shutting down (the
+# installer was SIGTERMed) and graphical-session.target has a pending stop job.
+ExecStopPost=sh -c "if [ \"$$SERVICE_RESULT\" = exit-code ] && [ \"$$EXIT_STATUS\" = 143 ] && systemctl --user list-jobs --no-legend --no-pager graphical-session.target | grep -qE '[[:space:]]stop[[:space:]]'; then exit 0; fi; gsettings set org.gnome.shell.extensions.dash-to-dock dock-fixed true; gsettings set org.gnome.shell.extensions.dash-to-dock intellihide true; gnome-extensions enable ding@rastersoft.com"
 Restart=no

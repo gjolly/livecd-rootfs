@@ -1,3 +1,14 @@
+livecd-rootfs (27.04.3) tenacious; urgency=medium
+
+  * live-build/ubuntu/includes.chroot.minimal.standard.live: run the live
+    session ubuntu-desktop-installer.service as Type=simple and stop the
+    installer's generated Snap application scope in ExecStop, so that
+    session shutdown no longer waits for the session-1.scope stop timeout
+    (LP: #2169209). Skip the desktop settings restore in ExecStopPost when
+    the installer was SIGTERMed as part of a pending shutdown.
+
+ -- Chris Bainbridge <chris.bainbridge@canonical.com>  Thu, 10 Dec 2026 15:20:00 +0000
+
 livecd-rootfs (27.04.2) tenacious; urgency=medium
 
   [ Allen Abraham ]
